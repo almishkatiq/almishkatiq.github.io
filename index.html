@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>منيو المشكاة</title>
 <meta name="description" content="منيو مطعم وقاعة مناسبات المشكاة — الصويرة. اطلب بالصالة أو توصيل عبر واتساب.">
-<meta name="theme-color" content="#1E1410">
-<link rel="icon" href="logo.png">
+<meta name="theme-color" content="#FAF1DF">
+<link rel="icon" href="logo-brown.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -182,63 +182,84 @@ select.f{appearance:none}
 .toast.show{transform:translate(-50%,0);visibility:visible}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.card.rv{opacity:1;transform:none}}
 
-/* ── النسخة النازكة: لون واحد هادئ، خطوط أخف، بدون مصابيح ── */
-:root{--card:#2A1D16;--card2:#2A1D16;--glass:#2A1D16;--line:rgba(233,220,196,.13);--muted:rgba(233,220,196,.66);--r:8px}
-body{background:var(--esp)}
-header.hero{background:none;padding:34px 0 22px}
-.emblem{margin:0 auto}.emblem img,.emblem img:only-child{width:104px}
+/* ── نور المشكاة: خلفية فاتحة شفافة مضيّة، بطاقات زجاجية، نور ينتقل ويّا الأقسام ── */
+:root{--esp:#FAF6EE;--cream:#3A2418;--beige:#5E3C2B;--gold:#8E5317;--line:rgba(94,60,43,.15);--muted:rgba(74,46,32,.78);--card:rgba(255,253,248,.62);--card2:var(--card);--glass:var(--card);--r:12px;--lx:82vw;--ly:20vh}
+body{background:#F6EBD6;color:var(--beige)}
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(170deg,#FCF5E6,#F3E2C3 60%,#EFD9B4)}
+.bgfx:after{content:none}
+.bgfx i,.bgfx i:nth-child(1),.bgfx i:nth-child(2),.bgfx i:nth-child(3){position:absolute;inset:auto;border-radius:50%;animation:drift 20s ease-in-out infinite alternate}
+.bgfx i:nth-child(1){width:120vmax;height:120vmax;left:-45vmax;top:-30vmax;background:radial-gradient(circle,rgba(212,160,62,.42),rgba(212,160,62,0) 60%)}
+.bgfx i:nth-child(2){width:110vmax;height:110vmax;right:-50vmax;bottom:-40vmax;background:radial-gradient(circle,rgba(183,119,58,.36),rgba(183,119,58,0) 60%);animation-duration:27s;animation-direction:alternate-reverse}
+.bgfx b{position:absolute;left:0;top:0;width:90vmin;height:90vmin;margin:-45vmin 0 0 -45vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,250,232,.95),rgba(255,226,160,.5) 38%,rgba(255,217,138,0) 68%);transform:translate(var(--lx),var(--ly));transition:transform 1.6s cubic-bezier(.4,0,.2,1)}
+@keyframes drift{to{transform:translate(9vmax,7vmax)}}
+.star{position:absolute;top:-34px;inset-inline-end:-40px;width:158px;height:158px;color:#B7773A;opacity:.34;pointer-events:none}
+.star g{transform-box:fill-box;transform-origin:center;animation:turn 90s linear infinite}.star g:nth-child(2){animation-duration:70s;animation-direction:reverse}
+@keyframes turn{to{transform:rotate(360deg)}}
+header.hero{background:none;padding:38px 0 22px}
+.emblem{margin:0 auto}.emblem img{width:118px}
 .rsub{font-size:13.5px;margin-top:14px}
-.divider{gap:8px;margin-top:12px}.divider:before,.divider:after{width:34px;height:1px;opacity:.5}.divider span{font-size:7px}
+.divider{gap:8px;margin-top:12px;color:#B7773A}.divider:before,.divider:after{width:34px;height:1px;background:#B7773A;opacity:.6}.divider span{font-size:7px}
 .hours{font-size:13px;margin-top:10px;color:var(--muted)}
 .langs{gap:4px;margin-top:14px}
-.langs button{min-height:40px;padding:0 14px;border:0;background:none;font-size:13px;color:var(--muted);border-radius:8px}
-.langs button.on{background:var(--card);color:var(--gold);font-weight:500}
-.rose{width:46px;opacity:.1}.rose.a{bottom:20px}
-nav.cats{background:var(--esp);border-bottom:1px solid var(--line)}
+.langs button{min-height:40px;padding:0 14px;border:0;background:none;font-size:13px;color:var(--muted);border-radius:10px}
+.langs button.on{background:var(--card);color:var(--cream);font-weight:500}
+nav.cats{background:rgba(250,241,223,.72);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);border-bottom:1px solid var(--line)}
 .cats .row{gap:8px;padding:10px 16px}
-.cats button{min-height:44px;padding:0 14px;border-radius:8px;background:var(--card);border:1px solid transparent;font-size:14px;font-weight:400;color:var(--beige)}
-.cats button.on{background:var(--card);color:var(--gold);border-color:var(--gold);font-weight:500}
+.cats button{min-height:44px;padding:0 15px;border-radius:10px;background:var(--card);border:1px solid rgba(255,255,255,.7);font-size:14px;font-weight:400;color:var(--beige)}
+.cats button.on{background:#5E3C2B;border-color:#5E3C2B;color:#FAF6EE;font-weight:500}
 .search{margin-top:16px}
-.search input{border-radius:8px;border-color:transparent;font-size:16px;padding-block:11px}
-.search input::placeholder{color:rgba(233,220,196,.5);font-size:14px}
+.search input{border-radius:12px;border-color:rgba(255,255,255,.75);font-size:16px;padding-block:11px;color:var(--cream)}
+.search input:focus{border-color:#B7773A}
+.search input::placeholder{color:var(--muted);font-size:14px}
 section.cat{padding-top:30px}
-.sec-h{gap:9px;margin-bottom:14px}.sec-h h2{font-size:18px;font-weight:500}.sec-h .d{font-size:6px}.sec-h .ln{height:1px;opacity:.3}
-.grid{gap:10px}@media (max-width:560px){.grid{gap:8px}}
-.card{border:0;box-shadow:none;background:var(--card)}
-.ph,.ph.empty{background:none}
-.ph.empty img{width:38%;opacity:.26}
-.ph.cut img{object-fit:contain;padding:14px 12px 4px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.sec-h{gap:9px;margin-bottom:14px}.sec-h h2{font-size:19px;font-weight:600}.sec-h .d{font-size:7px;color:#B7773A}.sec-h .ln{height:1px;opacity:.5;background:linear-gradient(to var(--end),#B7773A,transparent)}
+.grid{gap:10px}@media (max-width:560px){.grid{gap:9px}}
+.card{border:1px solid rgba(255,255,255,.8);background:linear-gradient(160deg,rgba(255,255,255,.74),rgba(255,250,238,.42));box-shadow:0 8px 22px rgba(120,76,30,.09)}
+.ph,.ph.empty{background:radial-gradient(circle at 50% 55%,rgba(255,222,150,.75),rgba(255,226,165,.25) 45%,rgba(255,226,165,0) 68%)}
+.ph.empty{background:none}
+.ph.cut{overflow:visible}
+.ph.empty img{width:40%;opacity:.3}
+.ph.cut img{object-fit:contain;padding:14px 11px 4px;filter:drop-shadow(0 8px 8px rgba(80,48,20,.28))}
 .hot,.hot:after{animation:none}.hot:after{display:none}
-.hot{top:9px;inset-inline-start:9px;background:rgba(30,20,16,.72);border:0;border-radius:5px;font-size:11px;font-weight:400;padding:3px 8px}
-.body,.body:only-child{padding:12px;gap:8px}
-.body h3{font-size:15px;font-weight:400}.body p{font-size:12.5px}
+.hot{top:9px;inset-inline-start:9px;background:rgba(255,253,248,.85);border:0;border-radius:6px;font-size:11px;font-weight:500;padding:3px 8px;color:#8E5317}
+.body{padding:12px;gap:8px}
+.card .body h3{font-size:15.5px;font-weight:500}.body p{font-size:12.5px}
 .chips{gap:5px}
-.chip,.card .chip{padding:5px 10px;border-radius:6px;border-color:var(--line);background:none;font-size:12.5px;color:var(--muted)}
-.card .chip.on{border-color:rgba(212,160,62,.75);background:none;color:var(--gold);font-weight:400}
-.price{font-size:16px;font-weight:500;color:var(--cream)}.price small{font-size:12px;font-weight:400}
-.add,.card .add{width:36px;height:36px;border-radius:8px;background:none;border:1px solid rgba(212,160,62,.55);color:var(--gold);position:relative}
-.add:after{content:"";position:absolute;inset:-5px}.add svg{width:15px;height:15px;stroke-width:1.8}
-.qty-mini{background:none;border:1px solid rgba(212,160,62,.55);border-radius:8px;color:var(--gold);padding:2px;gap:4px;font-weight:500}
-.qty-mini button{background:none;color:var(--gold);width:28px;height:30px;border-radius:6px}
-footer{background:none;margin-top:40px}footer img{width:52px!important;opacity:.6!important}
+.card .chip{padding:5px 10px;border-radius:7px;border-color:rgba(94,60,43,.2);background:rgba(255,255,255,.4);font-size:12.5px;color:var(--muted)}
+.card .chip.on{border-color:#5E3C2B;background:rgba(255,255,255,.75);color:var(--cream);font-weight:500}
+.card .price{font-size:16.5px;font-weight:600;color:var(--cream)}.price small{font-size:12px;font-weight:400}
+.card .add{width:36px;height:36px;border-radius:10px;background:#5E3C2B;color:#FAF6EE;position:relative}
+.add:after{content:"";position:absolute;inset:-5px}.add svg{width:15px;height:15px;stroke-width:2}
+.qty-mini{background:#5E3C2B;border-radius:10px;color:#FAF6EE;padding:3px;gap:3px;font-weight:500}
+.qty-mini button{background:none;color:#FFD98A;width:28px;height:30px;border-radius:7px}
+footer{background:none;margin-top:40px}footer img{width:60px!important;opacity:.85!important}
 footer .addr{font-size:13px}
-.pill,.pill.gold{border-radius:8px;border-color:transparent;background:var(--card);font-size:14px;font-weight:400}.pill.gold{color:var(--gold)}
-.icon-btn{border-radius:8px;border-color:transparent}
-footer .copy{color:rgba(233,220,196,.5)}
-.cartbar{border-radius:10px;font-weight:500;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.35)}.cartbar .cnt{border-radius:6px;margin:0 10px}
-.sheet{background:#241811;border:0;border-radius:14px 14px 0 0}
-.sheet h3{font-size:17px;font-weight:500}.line .nm{font-weight:400}.stepper button{border-radius:8px}.stepper span{font-weight:500}
-.f,.modes button,.gps,.coupon button,.send{border-radius:8px}.f{font-size:16px}
-.f::placeholder{font-size:14px;color:rgba(233,220,196,.55)}
-.modes button{font-weight:400}.modes button.on{background:none;color:var(--gold);border-color:var(--gold);font-weight:500}
-.gps{border-width:1px;font-weight:400}.send{font-size:15.5px;font-weight:500}
-.sum.total{font-size:16px;font-weight:500}.toast{border-radius:8px;font-weight:500}
+.pill,.pill.gold{border-radius:10px;border-color:rgba(255,255,255,.75);background:var(--card);font-size:14px;font-weight:400;color:var(--beige)}
+.icon-btn{border-radius:10px;border-color:rgba(255,255,255,.75);color:#5E3C2B}
+footer .copy{color:var(--muted)}
+.cartbar{border-radius:14px;background:#5E3C2B;color:#FAF6EE;font-weight:500;font-size:15px;box-shadow:0 10px 26px rgba(94,60,43,.32)}
+.cartbar .cnt{border-radius:7px;margin:0 10px;background:#FFD98A;color:#3A2418}
+.ov{background:rgba(74,46,32,.38)}
+.sheet{background:#FBF4E5;border:0;border-radius:18px 18px 0 0}.grab{background:rgba(94,60,43,.25)}
+.sheet h3{font-size:17px;font-weight:600}.line .nm{font-weight:500}.stepper button{border-radius:9px;background:#fff}.stepper span{font-weight:500}
+.f,.modes button,.gps,.coupon button,.send{border-radius:10px}.f{font-size:16px;background:#fff;color:var(--cream)}
+.f:focus{border-color:#B7773A}.f::placeholder{font-size:14px;color:var(--muted)}
+.modes button{font-weight:400;background:#fff}.modes button.on{background:#5E3C2B;color:#FAF6EE;border-color:#5E3C2B;font-weight:500}
+.coupon button{background:#5E3C2B;color:#FAF6EE}
+.gps{border-width:1px;font-weight:400}.gps.ok{background:rgba(212,160,62,.16)}
+.send{font-size:15.5px;font-weight:500;background:#5E3C2B;color:#FAF6EE}
+.sum.total{font-size:16px;font-weight:600}.sum.disc b{color:#5b6b1f}.err{color:#A8321C}.f.bad{border-color:#A8321C}
+.stars button{color:rgba(94,60,43,.22)}.stars button.on{color:#D4A03E}
+.toast{border-radius:10px;font-weight:500;background:#3A2418;color:#FAF6EE;box-shadow:0 8px 20px rgba(94,60,43,.3)}
+.empty-search{color:var(--muted)}
 </style>
 </head>
 <body>
 
+<div class="bgfx" aria-hidden="true"><i></i><i></i><b></b></div>
 <header class="hero">
-  <div class="emblem"><img src="logo.png" alt="المشكاة"></div>
+  <svg class="star" viewBox="0 0 230 230" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><g><polygon points="128.0,14.0 148.9,51.6 190.2,39.8 178.4,81.1 216.0,102.0 178.4,122.9 190.2,164.2 148.9,152.4 128.0,190.0 107.1,152.4 65.8,164.2 77.6,122.9 40.0,102.0 77.6,81.1 65.8,39.8 107.1,51.6"/><circle cx="128" cy="102" r="26"/></g><g><polygon points="60.2,147.8 66.4,161.6 80.2,167.8 74.9,182.0 80.2,196.2 66.4,202.4 60.2,216.2 46.0,210.9 31.8,216.2 25.6,202.4 11.8,196.2 17.1,182.0 11.8,167.8 25.6,161.6 31.8,147.8 46.0,153.1"/><circle cx="46" cy="182" r="9"/></g></svg>
+  <div class="emblem"><img src="logo-brown.svg" alt="المشكاة"></div>
   <h1 class="rname" data-t="name"></h1>
   <div class="rsub" data-t="sub"></div>
   <div class="divider"><span>◆</span></div>
@@ -246,7 +267,6 @@ footer .copy{color:rgba(233,220,196,.5)}
   <div class="langs">
     <button data-l="ar">عربي</button><button data-l="en">EN</button><button data-l="ku">کوردی</button>
   </div>
-  <svg class="rose a" viewBox="-50 -50 100 100" fill="none" stroke="#FAF6EE" stroke-width="2.5" aria-hidden="true"><g id="p"><ellipse cx="0" cy="-31" rx="11" ry="20"/></g><use href="#p" transform="rotate(36)"/><use href="#p" transform="rotate(72)"/><use href="#p" transform="rotate(108)"/><use href="#p" transform="rotate(144)"/><use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(216)"/><use href="#p" transform="rotate(252)"/><use href="#p" transform="rotate(288)"/><use href="#p" transform="rotate(324)"/><circle r="12"/></svg>
 </header>
 
 <nav class="cats"><div class="row" id="catnav"></div></nav>
@@ -259,7 +279,7 @@ footer .copy{color:rgba(233,220,196,.5)}
 
 <footer>
   <div class="wrap">
-    <img src="logo.png" alt="" style="width:64px;opacity:.9">
+    <img src="logo-brown.svg" alt="" style="width:64px;opacity:.9">
     <div class="addr" id="addr"></div>
     <div class="links" id="phones"></div>
     <div class="links" id="social"></div>
@@ -400,7 +420,7 @@ function card(i) {
   const inCart = cart.find((l) => l.id === i.id && l.vi === vi);
   return `<article class="card" data-id="${i.id}" data-s="${esc((i.ar + ' ' + (i.en || '')).toLowerCase())}">
     ${i.hot ? `<span class="hot">★ ${t('hot')}</span>` : ''}
-    ${(i.img && CUT[i.ar]) ? `<div class="ph cut"><img src="cut/${CUT[i.ar]}.webp" alt="${esc(nm(i))}" loading="lazy" decoding="async"></div>` : i.img ? `<div class="ph"><img src="${i.img}" alt="${esc(nm(i))}" loading="lazy" decoding="async" width="720" height="540"></div>` : `<div class="ph empty"><img src="logo.png" alt="" decoding="async"></div>`}
+    ${(i.img && CUT[i.ar]) ? `<div class="ph cut"><img src="cut/${CUT[i.ar]}.webp" alt="${esc(nm(i))}" loading="lazy" decoding="async"></div>` : i.img ? `<div class="ph"><img src="${i.img}" alt="${esc(nm(i))}" loading="lazy" decoding="async" width="720" height="540"></div>` : `<div class="ph empty"><img src="logo-brown.svg" alt="" decoding="async"></div>`}
     <div class="body">
       <h3>${esc(nm(i))}</h3>
       ${i.desc ? `<p>${esc(i.desc)}</p>` : ''}
@@ -545,11 +565,14 @@ function reveal() {
   revObs = new IntersectionObserver((ents) => { for (const en of ents) if (en.isIntersecting) { en.target.classList.add('in'); revObs.unobserve(en.target); } }, { rootMargin: '0px 0px -8% 0px' });
   $$('.card').forEach((c) => { if (c.getBoundingClientRect().top > innerHeight) { c.classList.add('rv'); revObs.observe(c); } });
 }
+// نور المشكاة: يتحرك لمكان جديد مع كل قسم
+const SPOTS = [['82vw','20vh'],['16vw','34vh'],['74vw','62vh'],['26vw','74vh'],['88vw','42vh'],['12vw','58vh']];
+function light(id) { const k = Math.max(0, M.categories.findIndex((c) => String(c.id) === id)), p = SPOTS[k % SPOTS.length], s = document.documentElement.style; s.setProperty('--lx', p[0]); s.setProperty('--ly', p[1]); }
 function spy() {
   spyObs?.disconnect();
   spyObs = new IntersectionObserver((ents) => { for (const en of ents) if (en.isIntersecting) {
     $$('#catnav button').forEach((b) => b.classList.toggle('on', b.dataset.c === en.target.id));
-    centerChip(en.target.id); } },
+    centerChip(en.target.id); light(en.target.id); } },
     { rootMargin: '-80px 0px -70% 0px' });
   $$('section.cat').forEach((s) => spyObs.observe(s));
   lastChip = ''; $('#catnav button')?.classList.add('on');
