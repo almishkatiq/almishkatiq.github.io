@@ -413,14 +413,14 @@ function render() {
 }
 
 // صور مقصوصة الخلفية حسب اسم الصنف؛ إذا ما موجودة تنعرض صورة النظام
-const CUT = {'وجبة شاورما':'shawarma','وجبة عربي شاورما':'arabi','بيتزا شاورما دجاج':'pizza','بيتزا خضار':'pizza-veg','ريزو كلاسك':'rizo','بركر لحم':'burger','وجبة كنتاكي':'kentucky','طبق فاهيتا':'fajita','صاج ايطالي المشكاة':'saj','لغم شاورما دجاج':'lagham','مقبلات':'mezze-m'};
+const CUT = {'وجبة شاورما':'shawarma','وجبة عربي شاورما':'arabi','بيتزا شاورما دجاج':'pizza','بيتزا خضار':'pizza-veg','ريزو كلاسك':'rizo','ريزو شاورما دجاج':'rizo-shawarma','بركر لحم':'burger','وجبة كنتاكي':'kentucky','طبق فاهيتا':'fajita','صاج ايطالي المشكاة':'saj','لغم شاورما دجاج':'lagham','مقبلات':'mezze-m'};
 function card(i) {
   const vi = sel[i.id] ?? 0, v = i.v[vi];
   const multi = i.v.length > 1;
   const inCart = cart.find((l) => l.id === i.id && l.vi === vi);
   return `<article class="card" data-id="${i.id}" data-s="${esc((i.ar + ' ' + (i.en || '')).toLowerCase())}">
     ${i.hot ? `<span class="hot">★ ${t('hot')}</span>` : ''}
-    ${(i.img && CUT[i.ar]) ? `<div class="ph cut"><img src="cut/${CUT[i.ar]}.webp" alt="${esc(nm(i))}" loading="lazy" decoding="async"></div>` : i.img ? `<div class="ph"><img src="${i.img}" alt="${esc(nm(i))}" loading="lazy" decoding="async" width="720" height="540"></div>` : `<div class="ph empty"><img src="logo-brown.svg" alt="" decoding="async"></div>`}
+    ${CUT[i.ar] ? `<div class="ph cut"><img src="cut/${CUT[i.ar]}.webp" alt="${esc(nm(i))}" loading="lazy" decoding="async"></div>` : i.img ? `<div class="ph"><img src="${i.img}" alt="${esc(nm(i))}" loading="lazy" decoding="async" width="720" height="540"></div>` : `<div class="ph empty"><img src="logo-brown.svg" alt="" decoding="async"></div>`}
     <div class="body">
       <h3>${esc(nm(i))}</h3>
       ${i.desc ? `<p>${esc(i.desc)}</p>` : ''}
